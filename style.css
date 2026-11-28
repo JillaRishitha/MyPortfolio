@@ -1,0 +1,193 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #111827;
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+h1 {
+    color: #38bdf8;
+    font-size: 40px;
+}
+
+h2 {
+    color: #facc15;
+    font-size: 28px;
+}
+
+p {
+    font-size: 20px;
+    color: #d1d5db;
+}
+
+body {
+    border-top: 5px solid #38bdf8;
+}
+.about {
+    background-color: #1f2937;
+    padding: 25px;
+    margin: 30px auto;
+    max-width: 600px;
+    border-radius: 15px;
+}
+
+.about h2 {
+    color: #38bdf8;
+}
+
+.about p {
+    color: white;
+    font-size: 18px;
+    line-height: 1.6;
+}
+.skills {
+    background-color: #1f2937;
+    padding: 25px;
+    margin: 30px auto;
+    max-width: 600px;
+    border-radius: 15px;
+}
+
+.skills h2 {
+    color: #38bdf8;
+}
+
+.skills ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.skills li {
+    color: white;
+    font-size: 18px;
+    padding: 8px;
+}
+.projects {
+    background-color: #1f2937;
+    padding: 25px;
+    margin: 30px auto;
+    max-width: 600px;
+    border-radius: 15px;
+}
+
+.projects h2 {
+    color: #38bdf8;
+}
+
+.project-card {
+    background-color: #374151;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 10px;
+}
+
+.project-card h3 {
+    color: #facc15;
+}
+
+.project-card p {
+    color: white;
+    font-size: 16px;
+}
+.contact {
+    background-color: #1f2937;
+    padding: 25px;
+    margin: 30px auto;
+    max-width: 600px;
+    border-radius: 15px;
+}
+
+.contact h2 {
+    color: #38bdf8;
+}
+
+.contact p {
+    color: white;
+    font-size: 18px;
+}
+html {
+    scroll-behavior: smooth;
+}
+nav {
+    background-color: #333;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+    font-size: 18px;
+}
+
+nav a:hover {
+    color: yellow;
+}
+.profile-img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #38bdf8;
+    display: block;
+    margin: 20px auto;
+}
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+button {
+    background-color: #38bdf8;
+    color: black;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: yellow;
+}
+.resume-btn {
+    display: inline-block;
+    background-color: #38bdf8;
+    color: black;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 8px;
+    margin: 15px;
+}
+
+.resume-btn:hover {
+    background-color: yellow;
+}
+@media screen and (max-width: 600px) {
+    nav a {
+        display: inline-block;
+        margin: 8px;
+        font-size: 14px;
+    }
+
+    .about,
+    .skills,
+    .projects,
+    .contact {
+        margin: 15px;
+        padding: 15px;
+    }
+
+    .profile-img {
+        width: 140px;
+        height: 140px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+}
