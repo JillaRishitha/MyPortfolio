@@ -24,7 +24,7 @@ function typeText() {
 typeText();
 
 // Connect to Portfolio Backend
-fetch("http://localhost:3000/api/portfolio")
+fetch("/api/portfolio")
     .then(response => response.json())
     .then(data => {
         document.getElementById("my-name").innerHTML =
