@@ -1,45 +1,46 @@
 require("dotenv").config();
+
 const express = require("express");
-const mysql = require("mysql2");
+const { Pool } = require("pg");
 
 const app = express();
 
 app.use(express.static(__dirname));
 app.use(express.json());
 
-// MySQL Database Connection
-const db = mysql.createConnection({
-    host: process.env.DB_HOST,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME
-});
-
-db.connect((err) => {
-    if (err) {
-        console.log("Database connection failed:", err.message);
-    } else {
-        console.log("MySQL Database Connected Successfully!");
+const db = new Pool({
+    connectionString: process.env.DATABASE_URL,
+    ssl: {
+        rejectUnauthorized: false
     }
 });
 
-// Home Page
+db.query("SELECT 1")
+    .then(() => {
+        console.log("Supabase Database Connected Successfully!");
+    })
+    .catch((err) => {
+        console.log("Database connection failed:", err.message);
+    });
+
 app.get("/", (req, res) => {
     res.sendFile(__dirname + "/index.html");
 });
 
-// Portfolio API
-app.get("/api/portfolio", (req, res) => {
-    db.query("SELECT * FROM student ORDER BY id ASC LIMIT 1", (err, results) => {
-        if (err) {
-            return res.status(500).json({ error: err.message });
-        }
+app.get("/api/portfolio", async (req, res) => {
+    try {
+        const result = await db.query(
+            "SELECT * FROM public.student ORDER BY id ASC LIMIT 1"
+        );
 
-        res.json(results[0] || {});
-    });
+        res.json(result.rows[0] || {});
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
 });
 
-// Start Server
-app.listen(3000, () => {
-    console.log("Server is running on port 3000");
+const PORT = process.env.PORT || 3001;
+
+app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
 });
