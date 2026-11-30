@@ -1,10 +1,10 @@
 {
   "name": "myportfolio",
   "version": "1.0.0",
-  "description": "",
-  "main": "script.js",
+  "description": "My Portfolio Website",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js"
   },
   "keywords": [],
   "author": "",
@@ -13,6 +13,6 @@
   "dependencies": {
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "mysql2": "^3.24.6"
+    "pg": "^8.16.3"
   }
 }
